@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131f">
+<meta name="description" content="सभी पसंदीदा वेबसाइटों और वीडियो के शॉर्टकट एक ही जगह।">
+<title>Universal-Movies | Link Hub</title>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<div id="wallpaper" aria-hidden="true"><img id="wallpaper-image" alt="" hidden></div>
+<header class="top"><div class="top-inner">
+  <div class="brand-wrap"><button type="button" class="brand-mark profile-button" id="profile-btn" aria-label="Change profile photo" title="Change profile photo"><span id="brand-initial" aria-hidden="true">U</span><img id="brand-photo" alt="" hidden></button><div><span class="brand">Universal-Movies</span><span class="subbrand">Link Hub</span></div></div>
+  <button type="button" id="appearance-btn" class="icon-button" aria-label="Appearance settings" title="Appearance settings">◐</button>
+</div></header>
+<main class="shell">
+  <section class="intro">
+    <h1>My shortcuts</h1>
+    <p>तुम्हारी पसंदीदा वेबसाइटें और वीडियो, एक ही जगह।</p>
+    <div class="search-box"><span aria-hidden="true" class="search-icon"></span><input id="search" aria-label="लिंक खोजें" type="search" placeholder="Search your links…" autocomplete="off"></div>
+  </section>
+  <div class="layout">
+    <section class="panel list-panel">
+      <div class="section-title"><div><h2>Quick access</h2><p id="count" class="count">0 links</p></div><button type="button" id="add-shortcut" class="primary small">+ Add link</button></div>
+      <div class="filters" role="group" aria-label="लिंक का प्रकार">
+        <button type="button" data-filter="all" class="filter active" aria-pressed="true">All</button>
+        <button type="button" data-filter="site" class="filter" aria-pressed="false">Websites</button>
+        <button type="button" data-filter="video" class="filter" aria-pressed="false">Videos</button>
+      </div>
+      <div id="list" class="entries"></div>
+      <div id="empty" class="empty" hidden><strong>अपना पहला शॉर्टकट जोड़ो</strong><p>URL डालो, नाम और आइकन अपने आप तैयार होंगे।</p><button type="button" id="demo" class="text-button">Open movie demo जोड़ें</button></div>
+    </section>
+    <aside class="right">
+      <section class="panel export-panel">
+        <div class="export-heading"><span class="provider-icon" aria-hidden="true">U</span><div><h2>Vega export</h2><p class="muted">Universal-Movies</p></div></div>
+        <div class="export-privacy">
+          <span id="export-privacy-text" class="muted">Links hidden</span>
+          <button id="toggle-export" type="button" class="text-button export-toggle" aria-expanded="false" aria-controls="export-preview">Show links</button>
+        </div>
+        <div id="export-preview" hidden>
+          <label for="output">Provider format</label>
+          <textarea id="output" rows="5" readonly placeholder="Name | URL" spellcheck="false"></textarea>
+        </div>
+        <button id="copy" class="primary wide" type="button" disabled>Copy all links</button>
+        <button id="download" class="secondary wide" type="button" disabled>Download TXT</button>
+        <details class="guide"><summary>Vega में कैसे डालें?</summary><ol class="steps"><li>Copy all links दबाओ।</li><li>Vega → Settings → Providers → Universal-Movies → Settings खोलो।</li><li>My movie / website links में paste करके Save दबाओ।</li></ol></details>
+      </section>
+    </aside>
+  </div>
+  <footer>लिंक इस browser में सेव रहते हैं। आइकन के लिए वेबसाइट के domain या सार्वजनिक favicon cache से अनुरोध हो सकता है। केवल अनुमत स्रोत जोड़ें। Website shortcut browser में खुलता है; direct video का preview उपलब्धता पर निर्भर है।</footer>
+</main>
+<dialog id="editor-dialog" class="sheet">
+  <div class="dialog-head"><div><h2 id="form-title">Add shortcut</h2><p class="muted">Website या video URL डालें</p></div><button type="button" id="close-editor" class="close-button" aria-label="बंद करें">×</button></div>
+  <form id="add-form" autocomplete="off">
+    <label for="url">Website या video URL</label>
+    <input id="url" name="shortcut-url" type="text" inputmode="url" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="url-hint" required>
+    <p id="url-hint" class="muted small-text">URL, website domain या Name | URL paste कर सकते हो।</p>
+    <label for="name">नाम <span class="muted">(optional)</span></label>
+    <input id="name" name="shortcut-label" type="text" placeholder="Domain से अपने आप" autocomplete="off" maxlength="120">
+    <details class="custom-icon"><summary>Custom icon URL (optional)</summary><label for="icon-url">Logo या image का HTTPS URL</label><input id="icon-url" name="icon-url" type="url" placeholder="https://example.com/logo.png"></details>
+    <div class="form-actions"><button type="submit" class="primary" id="add-button">Save shortcut</button><button type="button" class="secondary" id="cancel-edit" hidden>Cancel</button></div>
+    <p class="error" id="form-error" role="alert" hidden></p>
+  </form>
+  <details class="bulk"><summary>एक साथ कई लिंक जोड़ें</summary><label for="bulk">हर लाइन में URL या Name | URL लिखें</label><textarea id="bulk" rows="4" placeholder="Movie name | https://example.com/movie.mp4"></textarea><button class="secondary wide" id="import-btn" type="button">Import links</button><p class="error" id="bulk-error" role="alert" hidden></p></details>
+</dialog>
+<dialog id="actions-dialog" class="sheet compact"><div class="dialog-head"><h2 id="action-title">Shortcut</h2><button id="close-actions" class="close-button" aria-label="बंद करें">×</button></div><p id="action-url" class="muted url-wrap"></p><div class="menu-actions" id="menu-actions"></div></dialog>
+<dialog id="profile-dialog" class="sheet compact">
+  <div class="dialog-head"><div><h2>Profile photo</h2><p class="muted">U की जगह अपनी फोटो लगाओ।</p></div><button id="close-profile" type="button" class="close-button" aria-label="बंद करें">×</button></div>
+  <div class="profile-preview"><span id="profile-initial" aria-hidden="true">U</span><img id="profile-preview-image" alt="Profile photo preview" hidden></div>
+  <label for="profile-input" class="wallpaper-picker profile-picker"><span class="picker-plus" aria-hidden="true">+</span><span><strong>Choose profile photo</strong><small>Gallery से अपनी फोटो चुनें</small></span></label>
+  <input type="file" id="profile-input" class="file-input visually-hidden" accept="image/*">
+  <p class="muted small-text" id="profile-status" role="status" aria-live="polite">फोटो केवल इस browser में सेव होगी।</p>
+  <button id="remove-profile" class="secondary wide" type="button" hidden>Remove photo</button><button id="done-profile" class="primary wide" type="button">Done</button>
+</dialog>
+<dialog id="appearance-dialog" class="sheet compact"><div class="dialog-head"><div><h2>Appearance</h2><p class="muted">अपना पसंदीदा background चुनो।</p></div><button id="close-appearance" class="close-button" aria-label="बंद करें">×</button></div>
+  <div class="themes" role="group" aria-label="Background styles"><button type="button" data-theme="aurora" class="theme-option"><span class="swatch aurora"></span>Midnight</button><button type="button" data-theme="sunset" class="theme-option"><span class="swatch sunset"></span>Sunset</button><button type="button" data-theme="ocean" class="theme-option"><span class="swatch ocean"></span>Ocean</button></div>
+  <label for="wallpaper-input" class="upload-label">अपनी Gallery से फोटो चुनें</label><label for="wallpaper-input" class="wallpaper-picker"><span class="picker-plus" aria-hidden="true">+</span><span><strong>Choose photo</strong><small>फोटो अपने आप फिट और छोटी होगी</small></span></label><input id="wallpaper-input" type="file" accept="image/*" class="file-input visually-hidden"><div class="wallpaper-preview" id="wallpaper-preview" hidden><img id="wallpaper-preview-image" alt="आपका चुना हुआ wallpaper"><span>Wallpaper preview</span></div><p id="wallpaper-status" class="muted small-text" role="status" aria-live="polite">फोटो सिर्फ इस browser में सेव होगी।</p><button id="reset-wallpaper" type="button" class="secondary wide">Default background</button><button id="done-appearance" type="button" class="primary wide">Done</button>
+</dialog>
+<dialog id="player-dialog" class="sheet player-sheet"><div class="dialog-head"><h2 id="player-title">Video preview</h2><button id="close-player" class="close-button" aria-label="बंद करें">×</button></div><video id="player" controls playsinline preload="metadata"></video><p id="player-note" class="muted" role="status"></p><a id="player-open" class="secondary wide" target="_blank" rel="noopener noreferrer">Open original link</a></dialog>
+<div class="mobile-dock"><button type="button" id="dock-add" class="secondary">+ Add link</button><button type="button" id="dock-copy" class="primary" disabled>Copy for Vega</button></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js?v=7" defer></script>
+</body>
+</html>
