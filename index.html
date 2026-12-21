@@ -13,12 +13,34 @@
 <meta property="og:url" content="https://shivamgond78356-create.github.io/shivaylink4disk/">
 <title>ShivayLink4Disk – Shivam Link | Website Link Hub</title>
 <link rel="stylesheet" href="style.css?v=8">
+<style>
+/* Pro membership preview — checkout remains unavailable until safely configured. */
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pro-trigger{min-height:43px;display:inline-flex;align-items:center;gap:6px;justify-content:center;padding:0 13px;border-radius:14px;color:#382606;background:linear-gradient(150deg,#fff3cc,#f2cc73 55%,#cfa14f);border:1px solid #fff0bf;box-shadow:inset 0 1px 0 #fff9dc,0 5px 18px #9c6a2838;font-weight:850;letter-spacing:.03em;font-size:.88rem}
+.pro-trigger .sparkle{font-size:1.1rem;line-height:1}
+.pro-membership{width:min(610px,calc(100% - 24px));max-height:calc(100dvh - 28px);padding:24px;background:radial-gradient(ellipse at 100% 0%,#6c512d59,transparent 55%),linear-gradient(150deg,#344155,#172536 55%,#142032);border-color:#eac67a78}
+.pro-membership .dialog-head{align-items:flex-start}
+.pro-membership h2{color:#fff0c4;font-size:1.6rem;letter-spacing:-.035em}
+.pro-membership .dialog-head p{margin-top:5px}
+.pro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:21px 0 16px}
+.pro-plan{position:relative;padding:16px 13px;background:linear-gradient(145deg,#f3db9e13,#ffffff06);border:1px solid #f5d69238;border-radius:18px;min-width:0}
+.pro-plan strong{display:block;font-size:1.02rem;font-weight:750;color:#ffebc5}
+.pro-plan .pro-price{font-size:1.4rem;color:#fff;font-weight:850;line-height:1.25;margin:9px 0 2px;letter-spacing:-.04em}
+.pro-plan .pro-price.pending{font-size:.90rem;font-weight:600;color:#cad1db;letter-spacing:0}
+.pro-plan .pro-period{font-size:.76rem;color:#c8d1dc;display:block}
+.pro-status{padding:12px 14px;border-radius:13px;background:#e6c27b13;border:1px solid #e6c27b40;color:#f7e7c9;font-size:.88rem;line-height:1.55}
+.pro-status strong{display:block;color:#ffe6ac;margin-bottom:2px}
+.pro-close{margin-top:15px}
+@media(max-width:420px){.header-actions{gap:6px}.pro-trigger{min-height:40px;padding:0 10px;gap:4px}.header-actions .icon-button{width:39px;height:39px}.brand-wrap{gap:8px;min-width:0}.brand{font-size:.85rem}.subbrand{font-size:.72rem}.pro-membership{padding:17px}.pro-plan{padding:13px 11px}.pro-plan .pro-price{font-size:1.3rem}}
+@media(max-width:340px){.brand-wrap .subbrand{display:none}.top-inner{padding:0 12px;gap:7px}.brand{font-size:.75rem}.pro-trigger{padding:0 7px}.header-actions .icon-button{width:35px;height:35px}}
+</style>
 </head>
 <body>
 <div id="wallpaper" aria-hidden="true"><img id="wallpaper-image" alt="" hidden></div>
 <header class="top"><div class="top-inner">
   <div class="brand-wrap"><button type="button" class="brand-mark profile-button" id="profile-btn" aria-label="Change profile photo" title="Change profile photo"><span id="brand-initial" aria-hidden="true">U</span><img id="brand-photo" alt="" hidden></button><div><span class="brand">Universal-Movies</span><span class="subbrand">Link Hub</span></div></div>
-  <button type="button" id="appearance-btn" class="icon-button" aria-label="Appearance settings" title="Appearance settings">◐</button>
+  <div class="header-actions"><button type="button" id="pro-trigger" class="pro-trigger" aria-haspopup="dialog" aria-controls="pro-membership"><span aria-hidden="true" class="sparkle">✦</span> PRO</button>
+  <button type="button" id="appearance-btn" class="icon-button" aria-label="Appearance settings" title="Appearance settings">◐</button></div>
 </div></header>
 <main class="shell">
   <section class="intro">
@@ -56,6 +78,15 @@
   </div>
   <footer>लिंक इस browser में सेव रहते हैं। आइकन के लिए वेबसाइट के domain या सार्वजनिक favicon cache से अनुरोध हो सकता है। केवल अनुमत स्रोत जोड़ें। Website shortcut browser में खुलता है; direct video का preview उपलब्धता पर निर्भर है।</footer>
 </main>
+<dialog id="pro-membership" class="sheet pro-membership" aria-labelledby="pro-heading">
+  <div class="dialog-head"><div><h2 id="pro-heading">✦ Shivam Link Pro</h2><p class="muted">Premium membership · Preview</p></div><button type="button" id="pro-close" class="close-button" aria-label="बंद करें">×</button></div>
+  <div class="pro-grid" aria-label="Planned subscription durations"><article class="pro-plan"><strong>Monthly</strong><p class="pro-price">₹99</p><span class="pro-period">1 month membership</span></article>
+<article class="pro-plan"><strong>3 months</strong><p class="pro-price pending">Coming soon</p><span class="pro-period">3 months membership</span></article>
+<article class="pro-plan"><strong>6 months</strong><p class="pro-price pending">Coming soon</p><span class="pro-period">6 months membership</span></article>
+<article class="pro-plan"><strong>Yearly</strong><p class="pro-price pending">Coming soon</p><span class="pro-period">1 year membership</span></article></div>
+  <div class="pro-status" role="status"><strong>Coming soon</strong> UPI payment और Pro activation अभी चालू नहीं हैं। जब तक लॉन्च पूरा नहीं होता, कोई भुगतान न करें। मौजूदा सुविधाएँ पहले की तरह काम करती हैं।</div>
+  <button id="pro-done" class="secondary wide pro-close" type="button">Back to free version</button>
+</dialog>
 <dialog id="editor-dialog" class="sheet">
   <div class="dialog-head"><div><h2 id="form-title">Add shortcut</h2><p class="muted">Website या video URL डालें</p></div><button type="button" id="close-editor" class="close-button" aria-label="बंद करें">×</button></div>
   <form id="add-form" autocomplete="off">
@@ -86,6 +117,14 @@
 <dialog id="player-dialog" class="sheet player-sheet"><div class="dialog-head"><h2 id="player-title">Video preview</h2><button id="close-player" class="close-button" aria-label="बंद करें">×</button></div><video id="player" controls playsinline preload="metadata"></video><p id="player-note" class="muted" role="status"></p><a id="player-open" class="secondary wide" target="_blank" rel="noopener noreferrer">Open original link</a></dialog>
 <div class="mobile-dock"><button type="button" id="dock-add" class="secondary">+ Add link</button><button type="button" id="dock-copy" class="primary" disabled>Copy for Vega</button></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+(function(){
+  const dialog=document.getElementById('pro-membership');
+  document.getElementById('pro-trigger').addEventListener('click',()=>dialog.showModal());
+  document.getElementById('pro-close').addEventListener('click',()=>dialog.close());
+  document.getElementById('pro-done').addEventListener('click',()=>dialog.close());
+})();
+</script>
 <script src="app.js?v=7" defer></script>
 </body>
 </html>
